@@ -1,0 +1,24 @@
+{
+  "ref_month": "November",
+  "year": 2026,
+  "release_date": "2026-12-15",
+  "release_time_wita": "21:30",
+  "core_mom": null,
+  "core_yoy": null,
+  "ppi_mom": null,
+  "ppi_yoy": null,
+  "exfet_mom": null,
+  "exfet_yoy": null,
+  "prev": {
+    "ref_month": "October",
+    "year": 2026,
+    "core_mom": 0.3,
+    "core_yoy": 5.0,
+    "ppi_mom": 0.4,
+    "ppi_yoy": 6.6,
+    "exfet_mom": null,
+    "exfet_yoy": null
+  },
+  "source": "Investing.com economic calendar (consensus); konsensus November belum tayang per 2026-12-10",
+  "updated": "2026-12-10T23:05:00+08:00"
+}
