@@ -1,0 +1,22 @@
+{
+  "ref_month": "November",
+  "year": 2026,
+  "release_date": "2026-12-10",
+  "release_time_wita": "21:30",
+  "core_mom": 0.2,
+  "core_yoy": 2.9,
+  "cpi_mom": -0.1,
+  "cpi_yoy": 3.7,
+  "cpi_index_nsa": 335.89,
+  "prev": {
+    "ref_month": "October",
+    "year": 2026,
+    "core_mom": 0.2,
+    "core_yoy": null,
+    "cpi_mom": 0.3,
+    "cpi_yoy": null,
+    "cpi_index_nsa": null
+  },
+  "source": "Investing.com economic calendar (consensus)",
+  "updated": "2026-12-10T10:20:00+08:00"
+}
