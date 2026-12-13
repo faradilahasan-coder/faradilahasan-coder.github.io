@@ -3,9 +3,9 @@
   "year": 2026,
   "release_date": "2026-12-15",
   "release_time_wita": "21:30",
-  "core_mom": null,
+  "core_mom": 0.2,
   "core_yoy": null,
-  "ppi_mom": null,
+  "ppi_mom": -0.2,
   "ppi_yoy": null,
   "exfet_mom": null,
   "exfet_yoy": null,
@@ -19,6 +19,6 @@
     "exfet_mom": null,
     "exfet_yoy": null
   },
-  "source": "Investing.com economic calendar (consensus); konsensus November belum tayang per 2026-12-10",
-  "updated": "2026-12-10T23:05:00+08:00"
+  "source": "Investing.com economic calendar (consensus), dibaca 2026-12-13; Core MoM dan PPI MoM tersedia, YoY dan ex F/E/T belum ada konsensus",
+  "updated": "2026-12-13T18:20:00+08:00"
 }
