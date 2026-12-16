@@ -25,11 +25,12 @@ async function getX(){
 var z=await unzip('/retail/marts/www/marts_current.xlsx');
 var strs=[];z[0].replace(/<si>([\s\S]*?)<\/si>/g,function(a,s){strs.push(s.replace(/<[^>]+>/g,''));});
 var rows=[];z[1].replace(/<row[^>]*>([\s\S]*?)<\/row>/g,function(a,r){var o={};r.replace(/<c r="([A-Z]+)\d+"([^>]*?)>(?:<f>[^<]*<\/f>)?<v>([^<]*)<\/v><\/c>/g,function(q,col,at,v){o[col]=/t="s"/.test(at)?strs[+v]:+v;});rows.push(o);});
-var mon=null,d={};
+var mon=null,d={},pend='';
 rows.forEach(function(o){
 if(!mon&&typeof o.J=='string'&&/^[A-Z][a-z]{2}/.test(o.J)&&typeof o.K=='string')mon=o.J.slice(0,3);
 var bl=String(o.B||'').trim(),a=String(o.A||'').trim();
-if(typeof o.J!='number'||typeof o.K!='number')return;
+if(typeof o.J!='number'||typeof o.K!='number'){if(a)pend=a;return;}
+if(!a){a=pend;}pend='';
 var v=[o.J,o.K,o.L];
 if(!d.tot&&/^total/i.test(bl))d.tot=v;
 else if(!d.exmv&&/excl\. motor vehicle/i.test(bl))d.exmv=v;
