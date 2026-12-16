@@ -31,7 +31,7 @@ if(!mon&&typeof o.J=='string'&&/^[A-Z][a-z]{2}/.test(o.J)&&typeof o.K=='string')
 var bl=String(o.B||'').trim(),a=String(o.A||'').trim();
 if(typeof o.J!='number'||typeof o.K!='number'){if(a)pend=a;return;}
 if(!a){a=pend;}pend='';
-var v=[o.J,o.K,o.L];
+var v=[o.J,o.K,o.L,o.M];
 if(!d.tot&&/^total/i.test(bl))d.tot=v;
 else if(!d.exmv&&/excl\. motor vehicle/i.test(bl))d.exmv=v;
 else if(!d.exmg&&/^gasoline stations\)/i.test(bl))d.exmg=v;
@@ -40,7 +40,7 @@ else if(a=='441')d.c441=v;else if(a=='444')d.c444=v;else if(a=='447')d.c447=v;})
 function mm(v,k){return v?Math.round((v[k]/v[k+1]-1)*1000)/10:null;}
 var ctl=null,ctlp=null;
 if(d.ret&&d.c441&&d.c444&&d.c447){var c=[0,1,2].map(function(k){return d.ret[k]-d.c441[k]-d.c444[k]-d.c447[k];});ctl=mm(c,0);ctlp=mm(c,1);}
-return {mon:mon,rs:mm(d.tot,0),core:mm(d.exmv,0),exag:mm(d.exmg,0),ctl:ctl,rsRev:mm(d.tot,1),coreRev:mm(d.exmv,1)};}
+return {mon:mon,yoy:d.tot&&typeof d.tot[3]=='number'?Math.round((d.tot[0]/d.tot[3]-1)*1000)/10:null,rs:mm(d.tot,0),core:mm(d.exmv,0),exag:mm(d.exmg,0),ctl:ctl,rsRev:mm(d.tot,1),coreRev:mm(d.exmv,1)};}
 async function getH(){
 var h=await (await fetch('/retail/sales.html?t='+Date.now(),{cache:'no-store'})).text();
 var t=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
@@ -48,7 +48,7 @@ var m=t.match(/services sales for ([A-Z][a-z]+) (\d{4}).{0,200}?were \$([\d.,]+)
 if(!m)return null;var v=m[4]=='virtually unchanged'?0:(m[4]=='down'?-1:1)*parseFloat(m[5]);
 return {mon:m[1].slice(0,3),rs:v};}
 function row(l,a,f){var c=(a==null||f==null)?'#e2e8f0':(a>f?G:(a<f?R:'#e2e8f0'));return '<tr><td style="padding:2px 0">'+l+'</td><td style="text-align:right;color:'+c+'"><b>'+f1(a)+'</b></td><td style="text-align:right;color:#94a3b8">'+f1(f)+'</td></tr>';}
-function tbl(x,F){F=F||FC;return '<table style="width:312px;border-collapse:collapse;margin-top:8px;font-size:13px"><tr style="color:#94a3b8"><td></td><td style="text-align:right">Aktual</td><td style="text-align:right">Forecast</td></tr>'+row('Retail Sales MoM',x.rs,F.rs_mom)+row('Core (ex auto) MoM',x.core,F.core_mom)+row('Ex auto &amp; gas MoM',x.exag,F.exag_mom)+row('Control group MoM',x.ctl,F.control_mom)+'</table>';}
+function tbl(x,F){F=F||FC;return '<table style="width:312px;border-collapse:collapse;margin-top:8px;font-size:13px"><tr style="color:#94a3b8"><td></td><td style="text-align:right">Aktual</td><td style="text-align:right">Forecast</td></tr>'+row('Retail Sales MoM',x.rs,F.rs_mom)+row('Core (ex auto) MoM',x.core,F.core_mom)+row('Ex auto &amp; gas MoM',x.exag,F.exag_mom)+row('Control group MoM',x.ctl,F.control_mom)+row('Retail Sales YoY',x.yoy,F.rs_yoy)+'</table><div style="font-size:11px;color:#94a3b8;margin-top:4px">YoY hanya info, tidak menentukan arah</div>';}
 function verdict(x,F){F=F||FC;
 var g=x.rs-F.rs_mom,dir=0,tb=false;g=Math.round(g*100)/100;
 if(g>0)dir=1;else if(g<0)dir=-1;else{tb=true;var s=0;
@@ -60,7 +60,7 @@ var ag=Math.abs(g),st=tb?'LEMAH':(ag>=0.3?'KUAT':(ag>=0.1?'SEDANG':'LEMAH'));
 if(dir==0)return '<div style="margin-top:10px;padding:10px;border-radius:8px;background:#1e293b;text-align:center"><div style="font-size:22px;font-weight:bold;color:'+Y+'">NETRAL</div><div>Sesuai forecast, tunggu arah DXY/yield</div></div>';
 var hot=dir>0;
 return '<div style="margin-top:10px;padding:10px;border-radius:8px;background:#1e293b;text-align:center"><div style="font-size:24px;font-weight:bold;color:'+(hot?R:'#38bdf8')+'">'+(hot?'PANAS':'DINGIN')+' ['+st+']</div>'+
-'<div style="font-size:20px;font-weight:bold;margin-top:4px"><span style="color:'+(hot?G:R)+'">USD '+(hot?'BUY':'SELL')+'</span> &nbsp; <span style="color:'+(hot?R:G)+'">XAU '+(hot?'SELL':'BUY')+'</span></div>'+
+'<div style="font-size:28px;font-weight:bold;margin-top:4px;color:'+(hot?R:G)+'">XAU '+(hot?'SELL':'BUY')+'</div>'+
 '<div style="font-size:12px;color:#94a3b8;margin-top:4px">'+(tb?'Headline = forecast, arah dari tie-break (Core x2, Control x1, Ex auto&amp;gas x1)':'Selisih headline vs forecast '+f1(g))+'</div></div>';}
 function revLine(x){if(x.rsRev==null||!FC.prev)return '';var p=FC.prev.rs_mom,c=x.rsRev==p?'#e2e8f0':(x.rsRev>p?G:R);return '<div style="font-size:12px;margin-top:6px">Revisi '+FC.prev.ref_month+': '+f1(p)+' &rarr; <b style="color:'+c+'">'+f1(x.rsRev)+'</b></div>';}
 var last=null,n=0,hShown=false;
