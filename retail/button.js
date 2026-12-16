@@ -48,13 +48,13 @@ var m=t.match(/services sales for ([A-Z][a-z]+) (\d{4}).{0,200}?were \$([\d.,]+)
 if(!m)return null;var v=m[4]=='virtually unchanged'?0:(m[4]=='down'?-1:1)*parseFloat(m[5]);
 return {mon:m[1].slice(0,3),rs:v};}
 function row(l,a,f){var c=(a==null||f==null)?'#e2e8f0':(a>f?G:(a<f?R:'#e2e8f0'));return '<tr><td style="padding:2px 0">'+l+'</td><td style="text-align:right;color:'+c+'"><b>'+f1(a)+'</b></td><td style="text-align:right;color:#94a3b8">'+f1(f)+'</td></tr>';}
-function tbl(x){return '<table style="width:312px;border-collapse:collapse;margin-top:8px;font-size:13px"><tr style="color:#94a3b8"><td></td><td style="text-align:right">Aktual</td><td style="text-align:right">Forecast</td></tr>'+row('Retail Sales MoM',x.rs,FC.rs_mom)+row('Core (ex auto) MoM',x.core,FC.core_mom)+row('Ex auto &amp; gas MoM',x.exag,FC.exag_mom)+row('Control group MoM',x.ctl,FC.control_mom)+'</table>';}
-function verdict(x){
-var g=x.rs-FC.rs_mom,dir=0,tb=false;g=Math.round(g*100)/100;
+function tbl(x,F){F=F||FC;return '<table style="width:312px;border-collapse:collapse;margin-top:8px;font-size:13px"><tr style="color:#94a3b8"><td></td><td style="text-align:right">Aktual</td><td style="text-align:right">Forecast</td></tr>'+row('Retail Sales MoM',x.rs,F.rs_mom)+row('Core (ex auto) MoM',x.core,F.core_mom)+row('Ex auto &amp; gas MoM',x.exag,F.exag_mom)+row('Control group MoM',x.ctl,F.control_mom)+'</table>';}
+function verdict(x,F){F=F||FC;
+var g=x.rs-F.rs_mom,dir=0,tb=false;g=Math.round(g*100)/100;
 if(g>0)dir=1;else if(g<0)dir=-1;else{tb=true;var s=0;
-if(x.core!=null&&FC.core_mom!=null)s+=2*Math.sign(Math.round((x.core-FC.core_mom)*100));
-if(x.ctl!=null&&FC.control_mom!=null)s+=Math.sign(Math.round((x.ctl-FC.control_mom)*100));
-if(x.exag!=null&&FC.exag_mom!=null)s+=Math.sign(Math.round((x.exag-FC.exag_mom)*100));
+if(x.core!=null&&F.core_mom!=null)s+=2*Math.sign(Math.round((x.core-F.core_mom)*100));
+if(x.ctl!=null&&F.control_mom!=null)s+=Math.sign(Math.round((x.ctl-F.control_mom)*100));
+if(x.exag!=null&&F.exag_mom!=null)s+=Math.sign(Math.round((x.exag-F.exag_mom)*100));
 dir=Math.sign(s);}
 var ag=Math.abs(g),st=tb?'LEMAH':(ag>=0.3?'KUAT':(ag>=0.1?'SEDANG':'LEMAH'));
 if(dir==0)return '<div style="margin-top:10px;padding:10px;border-radius:8px;background:#1e293b;text-align:center"><div style="font-size:22px;font-weight:bold;color:'+Y+'">NETRAL</div><div>Sesuai forecast, tunggu arah DXY/yield</div></div>';
@@ -66,8 +66,8 @@ function revLine(x){if(x.rsRev==null||!FC.prev)return '';var p=FC.prev.rs_mom,c=
 var last=null,n=0,hShown=false;
 async function waitView(){try{last=await getX();}catch(e){}
 var h=hdr(FC.ref_month.toUpperCase()+' '+FC.year)+'<div style="color:'+Y+';margin-top:6px">Menunggu rilis '+FC.release_date+' '+FC.release_time_wita+' WITA ... <span id="rsn"></span></div>';
-if(last&&last.mon){h+='<div style="margin-top:10px;font-size:12px;color:#94a3b8">DATA BULAN LALU ('+last.mon+')</div><table style="width:312px;font-size:13px">'+
-'<tr><td>Retail Sales MoM</td><td style="text-align:right">'+f1(last.rs)+'</td></tr><tr><td>Core (ex auto)</td><td style="text-align:right">'+f1(last.core)+'</td></tr><tr><td>Ex auto &amp; gas</td><td style="text-align:right">'+f1(last.exag)+'</td></tr><tr><td>Control group</td><td style="text-align:right">'+f1(last.ctl)+'</td></tr></table>';}
+if(last&&last.mon){var PF=FC.prev&&FC.prev.fc?FC.prev.fc:null;h+='<div style="margin-top:10px;font-size:12px;color:#94a3b8">HASIL BULAN LALU ('+(FC.prev?FC.prev.ref_month:last.mon)+')</div>';
+if(PF&&last.rs!=null){h+=verdict(last,PF)+tbl(last,PF);}else{h+=tbl(last,{});}}
 h+='<div style="margin-top:10px;font-size:12px;color:#94a3b8">FORECAST '+FC.ref_month.toUpperCase()+'</div><table style="width:312px;font-size:13px"><tr><td>Retail Sales MoM</td><td style="text-align:right">'+f1(FC.rs_mom)+'</td></tr><tr><td>Core (ex auto)</td><td style="text-align:right">'+f1(FC.core_mom)+'</td></tr></table>';
 paint(h);}
 function done(x,partial){paint(hdr(FC.ref_month.toUpperCase()+' '+FC.year)+verdict(x)+tbl(x)+(partial?'<div style="color:'+Y+';font-size:12px;margin-top:6px">Rincian Core/Control menyusul...</div>':revLine(x)));}
