@@ -44,7 +44,7 @@ return {mon:mon,rs:mm(d.tot,0),core:mm(d.exmv,0),exag:mm(d.exmg,0),ctl:ctl,rsRev
 async function getH(){
 var h=await (await fetch('/retail/sales.html?t='+Date.now(),{cache:'no-store'})).text();
 var t=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-var m=t.match(/services sales for ([A-Z][a-z]+) (\d{4}).{0,200}?were \$([\d.,]+) billion, (virtually unchanged|up|down)[^\d]*?([\d.]+)?/);
+var m=t.match(/services sales for ([A-Z][a-z]+) (\d{4}).{0,200}?were \$([\d.,]+) billion, (virtually unchanged|up|down)\s*([\d.]+)?/);
 if(!m)return null;var v=m[4]=='virtually unchanged'?0:(m[4]=='down'?-1:1)*parseFloat(m[5]);
 return {mon:m[1].slice(0,3),rs:v};}
 function row(l,a,f){var c=(a==null||f==null)?'#e2e8f0':(a>f?G:(a<f?R:'#e2e8f0'));return '<tr><td style="padding:2px 0">'+l+'</td><td style="text-align:right;color:'+c+'"><b>'+f1(a)+'</b></td><td style="text-align:right;color:#94a3b8">'+f1(f)+'</td></tr>';}
