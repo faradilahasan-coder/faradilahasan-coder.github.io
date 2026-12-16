@@ -1,0 +1,18 @@
+{
+  "ref_month": "November",
+  "year": 2026,
+  "release_date": "2026-12-16",
+  "release_time_wita": "21:30",
+  "rs_mom": 0.0,
+  "core_mom": -0.1,
+  "exag_mom": null,
+  "control_mom": null,
+  "prev": {
+    "ref_month": "October",
+    "year": 2026,
+    "rs_mom": 0.2,
+    "core_mom": 0.6
+  },
+  "source": "Forex Factory economic calendar (consensus), dibaca 2026-12-16; ex auto & gas dan control group belum ada konsensus",
+  "updated": "2026-12-16T15:20:00+08:00"
+}
